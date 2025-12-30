@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Animated Photo Gallery</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f2f4f8, #e6e9f0);
+    padding: 40px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    background: #000;
+}
+
+/* Images */
+.item img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.7s ease, filter 0.7s ease;
+}
+
+/* Hover Zoom + Rotate */
+.item:hover img {
+    transform: scale(1.15) rotate(1.5deg);
+    filter: brightness(0.8);
+}
+
+/* Overlay */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), rgba(0,0,0,0.2));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    display: flex;
+    align-items: flex-end;
+    padding: 20px;
+    color: #fff;
+}
+
+.item:hover .overlay {
+    opacity: 1;
+}
+
+.overlay h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+/* Lightbox */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 12px;
+    animation: zoomIn 0.4s ease;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.8); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox:target {
+    display: flex;
+}
+
+/* Close Button */
+.close {
+    position: absolute;
+    top: 30px;
+    right: 40px;
+    color: #fff;
+    font-size: 32px;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Animated Photo Gallery</h1>
+
+<div class="gallery">
+
+    <a href="#img1" class="item">
+        <img src="https://picsum.photos/600/500?random=11">
+        <div class="overlay"><h3>Gallery Image One</h3></div>
+    </a>
+
+    <a href="#img2" class="item">
+        <img src="https://picsum.photos/600/500?random=12">
+        <div class="overlay"><h3>Gallery Image Two</h3></div>
+    </a>
+
+    <a href="#img3" class="item">
+        <img src="https://picsum.photos/600/500?random=13">
+        <div class="overlay"><h3>Gallery Image Three</h3></div>
+    </a>
+
+    <a href="#img4" class="item">
+        <img src="https://picsum.photos/600/500?random=14">
+        <div class="overlay"><h3>Gallery Image Four</h3></div>
+    </a>
+
+</div>
+
+<!-- Lightbox Sections -->
+<div id="img1" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/1200/900?random=11">
+</div>
+
+<div id="img2" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/1200/900?random=12">
+</div>
+
+<div id="img3" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/1200/900?random=13">
+</div>
+
+<div id="img4" class="lightbox">
+    <a href="#" class="close">&times;</a>
+    <img src="https://picsum.photos/1200/900?random=14">
+</div>
+
+</body>
+</html>
